@@ -1,0 +1,29 @@
+# Dependencias e compilacao
+node_modules/
+dist/
+
+# Variaveis de ambiente e secrets
+.env
+.env.*
+!.env.example
+
+# Arquivos enviados pela API
+assets/
+
+# Logs e cobertura
+*.log
+coverage/
+
+# Arquivos temporarios
+.tmp/
+temp/
+*.tmp
+*.tsbuildinfo
+
+# Sistemas operacionais
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/

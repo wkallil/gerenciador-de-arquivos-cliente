@@ -1,0 +1,51 @@
+// use prisma-8
+model User {
+  id                  String               @id @onCreate(uuid())
+  email               String               @unique
+  password            String
+  name                String?
+  createdAt           DateTime             @default(now()) @onCreate(now())
+  updatedAt           temporal.UpdatedAt
+
+  resetPasswordSecret ResetPasswordSecret?
+  userClient          UserClient[]
+  userClientFiles     UserClientFiles[]
+}
+
+model ResetPasswordSecret {
+  id     String @id @onCreate(uuid())
+  secret Int
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+}
+
+model UserClient {
+  id              String            @id @onCreate(uuid())
+  name            String
+  email           String?
+  phone           String?
+
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          String
+
+  userClientFiles UserClientFiles[]
+}
+
+model UserClientFiles {
+  id           String     @id @onCreate(uuid())
+  name         String
+  date         DateTime
+  file         String
+  description  String?
+
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+
+  userClient   UserClient @relation(fields: [userClientId], references: [id], onDelete: Cascade)
+  userClientId String
+
+  @@index([userId])
+  @@index([userClientId])
+  @@index([userClientId, date])
+}
